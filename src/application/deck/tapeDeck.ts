@@ -66,8 +66,12 @@ export class TapeDeck {
     this.update({ deck: { status: 'arming' }, problem: null })
     try {
       const take = await this.audio.record()
-      const timer = setTimeout(() => void this.finishTake(), MAX_SECONDS * 1000)
-      this.take = { take, onClip, timer }
+      const open: OpenTake = {
+        take,
+        onClip,
+        timer: setTimeout(() => void this.finishTake(open), MAX_SECONDS * 1000),
+      }
+      this.take = open
       this.update({ deck: { status: 'recording', startedAt: performance.now() } })
     } catch (error) {
       this.update({
@@ -104,7 +108,7 @@ export class TapeDeck {
 
   stop = (): void => {
     if (this.take) {
-      void this.finishTake()
+      void this.finishTake(this.take)
       return
     }
     if (this.busy) return
@@ -128,9 +132,7 @@ export class TapeDeck {
     return status === 'arming' || status === 'recording' || status === 'saving'
   }
 
-  private async finishTake(): Promise<void> {
-    const open = this.take
-    if (!open) return
+  private async finishTake(open: OpenTake): Promise<void> {
     this.take = null
     clearTimeout(open.timer)
     this.update({ deck: { status: 'saving' } })
@@ -143,6 +145,7 @@ export class TapeDeck {
   }
 
   private interruptPlayback(): void {
+    // Stryker disable next-line AssignmentOperator: the counter only has to change, in either direction
     this.session += 1
     this.playback?.stop()
     this.playback = null

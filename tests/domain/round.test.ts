@@ -31,15 +31,21 @@ describe('roundReducer', () => {
     expect(round.secret).toBe('second')
   })
 
-  it('clears only the clip of the current phase', () => {
-    const imitating: Round<Clip> = { phase: 'imitate', secret: 'secret', imitation: 'take' }
-
-    expect(roundReducer(imitating, { type: 'cleared' })).toEqual({
-      phase: 'imitate',
-      secret: 'secret',
-      imitation: null,
-    })
-  })
+  it.each([
+    [
+      { phase: 'secret', secret: 'secret', imitation: 'take' },
+      { phase: 'secret', secret: null, imitation: 'take' },
+    ],
+    [
+      { phase: 'imitate', secret: 'secret', imitation: 'take' },
+      { phase: 'imitate', secret: 'secret', imitation: null },
+    ],
+  ] satisfies [Round<Clip>, Round<Clip>][])(
+    'clears only the clip of the current phase: %j',
+    (round, cleared) => {
+      expect(roundReducer(round, { type: 'cleared' })).toEqual(cleared)
+    },
+  )
 
   it('ignores recordings and clears once revealed', () => {
     const revealed: Round<Clip> = { phase: 'reveal', secret: 'secret', imitation: 'take' }

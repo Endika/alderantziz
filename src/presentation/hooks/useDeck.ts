@@ -12,6 +12,7 @@ export function useDeck(audio: AudioPort): DeckControls {
   const [tapeDeck] = useState(() => new TapeDeck(audio))
   const state = useSyncExternalStore(tapeDeck.subscribe, tapeDeck.getSnapshot)
 
+  // Stryker disable next-line ArrayDeclaration: the deck never changes, so the dependencies never re-run the effect
   useEffect(() => tapeDeck.release, [tapeDeck])
 
   return { ...state, record: tapeDeck.record, play: tapeDeck.play, stop: tapeDeck.stop }
