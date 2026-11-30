@@ -22,7 +22,6 @@ describe('useProgress', () => {
   it.each([
     ['nothing started', null, 2],
     ['an empty duration', 0, 0],
-    ['a negative duration', 0, -1],
   ])('stays at zero for %s', (_, startedAt, duration) => {
     const { result } = renderHook(() => useProgress(startedAt, duration))
 

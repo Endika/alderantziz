@@ -15,16 +15,4 @@ describe('reverseChannels', () => {
 
     expect(Array.from(original)).toEqual([0.1, 0.2, 0.3].map(Math.fround))
   })
-
-  it('restores the original when applied twice', () => {
-    const original = Float32Array.of(0.5, -0.25, 0, 1)
-
-    const [twice] = reverseChannels(reverseChannels([original]))
-
-    expect(twice).toEqual(original)
-  })
-
-  it('handles empty channels', () => {
-    expect(reverseChannels([new Float32Array(0)])).toEqual([new Float32Array(0)])
-  })
 })

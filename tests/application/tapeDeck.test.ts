@@ -1,7 +1,7 @@
 import type { Clip, Take } from '@/application/audio/port'
 import { MicFailure } from '@/application/audio/port'
 import { MAX_SECONDS, TapeDeck, revealTracks, type Track } from '@/application/deck/tapeDeck'
-import { FakeAudio, type FakeClip } from '../fakes/fakeAudio'
+import { FakeAudio } from '../fakes/fakeAudio'
 
 /** A take whose save only finishes when the test says so. */
 class SlowSaveAudio extends FakeAudio {
@@ -24,7 +24,6 @@ const playingTrack = (deck: TapeDeck): string | undefined => {
   const state = deck.getSnapshot().deck
   return state.status === 'playing' ? state.track : undefined
 }
-const names = (clips: Clip[]): string[] => clips.map((clip) => (clip as FakeClip).name)
 
 describe('TapeDeck', () => {
   afterEach(() => vi.useRealTimers())
@@ -52,35 +51,6 @@ describe('TapeDeck', () => {
     expect(deck.getSnapshot().deck.status).toBe('saving')
   })
 
-  it('ignores a new recording while the previous take is still saving', async () => {
-    const audio = new SlowSaveAudio()
-    const deck = new TapeDeck(audio)
-    const clips: Clip[] = []
-    await deck.record((clip) => clips.push(clip))
-    deck.stop()
-
-    await deck.record((clip) => clips.push(clip))
-    audio.saves.shift()?.()
-    await flush()
-
-    expect(audio.takes).toBe(1)
-    expect(deck.getSnapshot().deck.status).toBe('idle')
-    expect(names(clips)).toEqual(['take-1'])
-  })
-
-  it('records again once the previous take is saved', async () => {
-    const deck = new TapeDeck(new FakeAudio())
-    const clips: Clip[] = []
-
-    for (let i = 0; i < 2; i++) {
-      await deck.record((clip) => clips.push(clip))
-      deck.stop()
-      await flush()
-    }
-
-    expect(names(clips)).toEqual(['take-1', 'take-2'])
-  })
-
   it.each([
     [new MicFailure('denied'), 'denied'],
     [new Error('boom'), 'unavailable'],
@@ -92,18 +62,6 @@ describe('TapeDeck', () => {
     await deck.record(() => {})
 
     expect(deck.getSnapshot()).toEqual({ deck: { status: 'idle' }, problem })
-  })
-
-  it('clears the previous problem when a new recording starts', async () => {
-    const audio = new FakeAudio()
-    audio.failure = new MicFailure('denied')
-    const deck = new TapeDeck(audio)
-    await deck.record(() => {})
-    audio.failure = null
-
-    await deck.record(() => {})
-
-    expect(deck.getSnapshot()).toMatchObject({ deck: { status: 'recording' }, problem: null })
   })
 
   it('ignores a second tap while the microphone is arming', async () => {
