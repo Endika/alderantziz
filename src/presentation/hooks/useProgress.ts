@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 /** Share of `duration` seconds elapsed since `startedAt` (performance.now), clamped to 0..1. */
 export function useProgress(startedAt: number | null, duration: number): number {
+  // Stryker disable next-line ObjectLiteral: an empty first sample is ignored like the zero one
   const [sample, setSample] = useState({ startedAt, share: 0 })
 
   useEffect(() => {
@@ -17,5 +18,5 @@ export function useProgress(startedAt: number | null, duration: number): number 
   }, [startedAt, duration])
 
   // A sample from a previous run must not leak into the next one.
-  return startedAt !== null && sample.startedAt === startedAt ? sample.share : 0
+  return sample.startedAt === startedAt ? sample.share : 0
 }

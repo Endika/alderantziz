@@ -1,5 +1,4 @@
 import type { AudioPort, Clip, Direction, Playback, Take } from '@/application/audio/port'
-import { MicFailure } from '@/application/audio/port'
 
 export interface FakeClip extends Clip {
   name: string
@@ -7,7 +6,7 @@ export interface FakeClip extends Clip {
 
 export class FakeAudio implements AudioPort {
   readonly played: { clip: FakeClip; direction: Direction }[] = []
-  failure: MicFailure | null = null
+  failure: Error | null = null
   /** How many recordings were started. */
   takes = 0
   private pending: (() => void)[] = []
