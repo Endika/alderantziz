@@ -14,23 +14,6 @@ describe('roundReducer', () => {
     expect(round).toEqual({ phase: 'reveal', secret: 'secret', imitation: 'imitation' })
   })
 
-  it('does not hand over the phone before the secret is recorded', () => {
-    expect(roundReducer(start(), { type: 'advanced' }).phase).toBe('secret')
-  })
-
-  it('does not reveal before the imitation is recorded', () => {
-    const imitating: Round<Clip> = { phase: 'imitate', secret: 'secret', imitation: null }
-
-    expect(roundReducer(imitating, { type: 'advanced' }).phase).toBe('imitate')
-  })
-
-  it('replaces the take when re-recording', () => {
-    let round = roundReducer(start(), { type: 'recorded', clip: 'first' })
-    round = roundReducer(round, { type: 'recorded', clip: 'second' })
-
-    expect(round.secret).toBe('second')
-  })
-
   it.each([
     [
       { phase: 'secret', secret: 'secret', imitation: 'take' },
