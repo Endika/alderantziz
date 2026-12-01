@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.6](https://github.com/Endika/alderantziz/compare/v1.1.5...v1.1.6) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump glob override to 14 and cross-spawn to 7.1 ([477abdf](https://github.com/Endika/alderantziz/commit/477abdfd16edd07f290d5526a2996b171d87c705))
+
 ## [1.1.5](https://github.com/Endika/alderantziz/compare/v1.1.4...v1.1.5) (2026-11-23)
 
 
