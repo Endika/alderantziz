@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.7](https://github.com/Endika/alderantziz/compare/v1.1.6...v1.1.7) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** bump terser to 5.51.4 for GHSA-6jpm-p5cq-9q44 ([b9b4002](https://github.com/Endika/alderantziz/commit/b9b400246726dfa6a3ef9aade5c086e59cb59fc5))
+
 ## [1.1.6](https://github.com/Endika/alderantziz/compare/v1.1.5...v1.1.6) (2026-12-01)
 
 
