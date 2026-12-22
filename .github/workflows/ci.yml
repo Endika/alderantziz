@@ -18,3 +18,9 @@ jobs:
     uses: Endika/.github/.github/workflows/web-ci.yml@v1
     with:
       mutation-timeout: 30
+      mutation-include: |
+        ^src/.*\.ts$
+      mutation-exclude: |
+        ^src/application/audio/port\.ts$
+        ^src/infrastructure/audio/browserAudio\.ts$
+        ^src/presentation/i18n/
