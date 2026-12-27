@@ -1,6 +1,6 @@
 import type { Clip, Take } from '@/application/audio/port'
 import { MicFailure } from '@/application/audio/port'
-import { MAX_SECONDS, TapeDeck, revealTracks, type Track } from '@/application/deck/tapeDeck'
+import { MAX_SECONDS, revealTracks, TapeDeck, type Track } from '@/application/deck/tapeDeck'
 import { FakeAudio } from '../fakes/fakeAudio'
 
 /** A take whose save only finishes when the test says so. */

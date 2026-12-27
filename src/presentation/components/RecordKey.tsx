@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import type { Clip } from '@/application/audio/port'
-import { Key } from './Key'
 import type { DeckControls } from '../hooks/useDeck'
+import { Key } from './Key'
 
 interface RecordKeyProps {
   controls: DeckControls

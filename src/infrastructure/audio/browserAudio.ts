@@ -1,12 +1,12 @@
-import { reverseChannels } from '@/domain/audio/reverse'
 import {
-  MicFailure,
   type AudioPort,
   type Clip,
   type Direction,
+  MicFailure,
   type Playback,
   type Take,
 } from '@/application/audio/port'
+import { reverseChannels } from '@/domain/audio/reverse'
 
 // Safari records only mp4; Chrome and Firefox prefer webm/opus.
 const MIME_CANDIDATES = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm']

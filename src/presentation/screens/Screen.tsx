@@ -1,8 +1,8 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { type ReactNode, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { DeckDisplay } from '../components/DeckDisplay'
-import type { Side } from '../components/Cassette'
 import type { Deck, DeckProblem } from '@/application/deck/tapeDeck'
+import type { Side } from '../components/Cassette'
+import { DeckDisplay } from '../components/DeckDisplay'
 
 interface ScreenProps {
   title: string

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { Cassette, type Side } from './Cassette'
-import { MAX_SECONDS, type Deck } from '@/application/deck/tapeDeck'
+import { type Deck, MAX_SECONDS } from '@/application/deck/tapeDeck'
 import { useProgress } from '../hooks/useProgress'
+import { Cassette, type Side } from './Cassette'
 
 export function DeckDisplay({ deck, side }: { deck: Deck; side: Side }) {
   const { t } = useTranslation()

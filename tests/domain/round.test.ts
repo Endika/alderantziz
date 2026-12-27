@@ -1,4 +1,4 @@
-import { newRound, roundReducer, type Round } from '@/domain/round/round'
+import { newRound, type Round, roundReducer } from '@/domain/round/round'
 
 type Clip = string
 const start = (): Round<Clip> => newRound<Clip>()

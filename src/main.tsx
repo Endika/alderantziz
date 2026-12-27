@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './presentation/App'
 import { BrowserAudio } from './infrastructure/audio/browserAudio'
+import App from './presentation/App'
 import './presentation/i18n'
 import './styles/index.css'
 
