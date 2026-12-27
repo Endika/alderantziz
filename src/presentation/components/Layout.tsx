@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { LANGUAGES } from '../i18n'
 import type { Phase } from '@/domain/round/round'
+import { LANGUAGES } from '../i18n'
 
 // Vite replaces __APP_VERSION__ at build time; under vitest the define isn't applied.
 const appVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'

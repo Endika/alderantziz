@@ -1,6 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import type { AudioPort } from '@/application/audio/port'
-import { TapeDeck, type DeckState } from '@/application/deck/tapeDeck'
+import { type DeckState, TapeDeck } from '@/application/deck/tapeDeck'
 
 export interface DeckControls extends DeckState {
   record: TapeDeck['record']

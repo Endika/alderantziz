@@ -1,8 +1,8 @@
 import {
-  MicFailure,
   type AudioPort,
   type Clip,
   type Direction,
+  MicFailure,
   type MicProblem,
   type Playback,
   type Take,

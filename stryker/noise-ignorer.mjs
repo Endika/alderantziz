@@ -1,4 +1,4 @@
-import { PluginKind, declareValuePlugin } from '@stryker-mutator/api/plugin'
+import { declareValuePlugin, PluginKind } from '@stryker-mutator/api/plugin'
 
 const STYLE_ATTRIBUTES = new Set(['className', 'style'])
 
