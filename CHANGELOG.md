@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.8](https://github.com/Endika/alderantziz/compare/v1.1.7...v1.1.8) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** bump dev dependencies to clear security advisories ([ee817eb](https://github.com/Endika/alderantziz/commit/ee817eb6583d1e11b143d3c8f48420fc5aa0b44d))
+
 ## [1.1.7](https://github.com/Endika/alderantziz/compare/v1.1.6...v1.1.7) (2026-12-04)
 
 
