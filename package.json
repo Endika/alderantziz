@@ -55,7 +55,7 @@
   "description": "Backwards-voice party game: record a phrase, hear it reversed, imitate it, and reverse the imitation",
   "overrides": {
     "workbox-build": {
-      "glob": "^14.0.6"
+      "glob": "^15.0.14"
     }
   }
 }
